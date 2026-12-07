@@ -80,6 +80,10 @@ if __name__ == '__main__':
     res = data_client.market_data.get_batch_history_bar(['AAPL', 'TSLA'], Category.US_STOCK.name, Timespan.M1.name, 1)
     if res.status_code == 200:
         print('get_batch_history_bar:', res.json())
+    # Optional adjust_type: NO_ADJ (no adjustment), PRE_ADJ (forward adjustment), AFTER_ADJ (backward adjustment).
+    res = data_client.market_data.get_batch_history_bar(['AAPL', 'TSLA'], Category.US_STOCK.name, Timespan.D.name, 10, adjust_type='AFTER_ADJ')
+    if res.status_code == 200:
+        print('get_batch_history_bar with adjust_type:', res.json())
 
     res = data_client.market_data.get_tick("AAPL", Category.US_STOCK.name, trading_sessions=trading_sessions)
     if res.status_code == 200:

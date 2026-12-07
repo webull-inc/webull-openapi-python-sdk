@@ -59,3 +59,12 @@ class BatchHistoricalBarsRequest(ApiRequest):
         """
         if end_time is not None:
             self.add_body_params("end_time", end_time)
+
+    def set_adjust_type(self, adjust_type):
+        """
+        Set the price adjustment type for querying bars.
+        :param adjust_type: Optional. One of NO_ADJ (no adjustment), PRE_ADJ (forward adjustment)
+            or AFTER_ADJ (backward adjustment).
+        """
+        if adjust_type is not None:
+            self.add_body_params("adjust_type", adjust_type)

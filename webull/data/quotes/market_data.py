@@ -59,7 +59,7 @@ class MarketData:
             end_time=end_time,
         )
 
-    def get_batch_history_bar(self, symbols, category, timespan, count='200', real_time_required=None, trading_sessions=None, start_time=None, end_time=None):
+    def get_batch_history_bar(self, symbols, category, timespan, count='200', real_time_required=None, trading_sessions=None, start_time=None, end_time=None, adjust_type=None):
         """
         Batch query K-line data for multiple symbols, returning aggregated data within the window.
         According to the last N K-lines of the stock code, it supports various granularity K-lines such as m1 and m5.
@@ -75,6 +75,8 @@ class MarketData:
         By default, only intraday candlestick data is returned.
         :param start_time: Start timestamp in milliseconds (Long). Optional.
         :param end_time: End timestamp in milliseconds (Long). Delayed permission will auto-offset time. Optional.
+        :param adjust_type: Price adjustment type. Optional. One of NO_ADJ (no adjustment),
+        PRE_ADJ (forward adjustment), AFTER_ADJ (backward adjustment).
         """
         history_bar_request = BatchHistoricalBarsRequest()
         history_bar_request.set_symbols(symbols)
@@ -85,6 +87,7 @@ class MarketData:
         history_bar_request.set_trading_sessions(trading_sessions)
         history_bar_request.set_start_time(start_time)
         history_bar_request.set_end_time(end_time)
+        history_bar_request.set_adjust_type(adjust_type)
         response = self.client.get_response(history_bar_request)
         return response
 
