@@ -31,3 +31,4 @@ class ExchangeCode(EasyEnum):
     OPRA = (11, "Option Pricing Reporting Authority")
     CCC = (12, "Cryptocurrency")
     HKW = (13, "Hong Kong Warrant Exchange")
+    SGX = (14, "Singapore Exchange")

@@ -15,6 +15,7 @@
 # coding=utf-8
 
 from webull.data.common.category import Category
+from webull.data.common import param_check
 from webull.data.request.screener.get_gainers_losers_request import GetGainersLosersRequest
 from webull.data.request.screener.get_gainers_losers_request_v2 import GetGainersLosersRequestV2
 from webull.data.request.screener.get_most_active_request import GetMostActiveRequest
@@ -407,6 +408,7 @@ class Screener:
         :param alert_types: Comma-separated alert type filter, None to return all.
         :param extended_hours_required: Whether to include pre-market and after-hours alerts.
         """
+        param_check.check_count(count, 1, 30)
         request = GetStockUnusualActivitiesRequest()
         request.set_symbol(symbol)
         request.set_category(category)

@@ -24,3 +24,6 @@ class TestCategory(unittest.TestCase):
             Category.from_string("Unknown Category")
         except ValueError as ve:
             print(ve)
+    def test_sg_stock(self):
+        self.assertEqual(Category.SG_STOCK, Category.from_string("SG_STOCK"))
+        self.assertEqual(Category.SG_STOCK.name, "SG_STOCK")

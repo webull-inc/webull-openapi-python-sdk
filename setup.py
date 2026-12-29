@@ -25,7 +25,7 @@ requires = [
 
     # cryptography
     "cryptography>=3.4,<42; python_version<'3.12'",
-    "cryptography>=41.0,<43; python_version>='3.12' and python_version<'3.14'",
+    "cryptography>=41.0,<55; python_version>='3.12' and python_version<'3.14'",
     "cryptography>=43.0,<55; python_version>='3.14'",
 
     # protobuf

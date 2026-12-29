@@ -22,4 +22,5 @@ class Currency(EasyEnum):
     HKD = (3, "HKD")
     USD = (4, "USD")
     JPY = (5, "JPY")
+    SGD = (6, "SGD")
 

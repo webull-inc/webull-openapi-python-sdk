@@ -15,6 +15,7 @@
 # coding=utf-8
 
 from webull.data.common.category import Category
+from webull.data.common import param_check
 from webull.data.request.get_news_detail_request import GetNewsDetailRequest
 from webull.data.request.get_stock_news_request import GetStockNewsRequest
 from webull.data.request.get_news_search_request import GetNewsSearchRequest
@@ -33,6 +34,7 @@ class News:
         :param end_date: End date in yyyy-MM-dd format, None defaults to today.
         :param pagination_key: Pagination key from the previous page response; not returned on the last page.
         """
+        param_check.check_date_range(start_date, end_date)
         request = GetNewsSearchRequest()
         request.set_keyword(keyword)
         request.set_start_date(start_date)

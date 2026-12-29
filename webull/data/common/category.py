@@ -27,3 +27,4 @@ class Category(EasyEnum):
     US_FUTURES = (12, "US FUTURES")
     US_EVENT = (13, "US EVENT")
     HK_FUTURES = (13, "HK FUTURES")
+    SG_STOCK = (14, "SG STOCK")

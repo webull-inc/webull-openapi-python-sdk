@@ -25,3 +25,5 @@ class Markets(EasyEnum):
 
     # JP market
     JP = (3, "JP")
+    # SG market (SGX)
+    SG = (4, "SG")

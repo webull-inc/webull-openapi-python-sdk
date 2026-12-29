@@ -27,3 +27,4 @@ class Category(EasyEnum):
     US_CRYPTO = (8, "US CRYPTO")
     US_FUTURES = (12, "US FUTURES")
     HK_FUTURES = (13, "HK FUTURES")
+    SG_STOCK = (14, "SG STOCK")
