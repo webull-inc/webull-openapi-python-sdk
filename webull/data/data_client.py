@@ -27,8 +27,8 @@ from webull.data.quotes.option_market_data import OptionMarketData
 from webull.data.quotes.fundamentals import Fundamentals
 from webull.data.quotes.screener import Screener
 from webull.data.quotes.watchlist import Watchlist
-from webull.data.quotes.news import News
 from webull.data.quotes.community import Community
+from webull.data.quotes.news import News
 
 
 class DataClient:

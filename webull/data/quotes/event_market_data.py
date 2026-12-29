@@ -81,9 +81,9 @@ class EventMarketData:
 
     def get_event_tick(self, symbol, category=Category.US_EVENT.name, count=30):
         """
-        Detailed transaction records, including transaction time, price, quantity,
-        and transaction direction. Data is sorted in reverse chronological order,
-        with the most recent transaction record first.
+        Get the current order book for a specific event instrument.
+        The order book shows all active bid orders for both yes and no sides of a binary market.
+        It returns yes bids and no bids only (no asks are returned). Price unit is based on usd_cent.
 
         :param symbol:Symbol of the event market.
         :param category: default is US_EVENT, currently only US_EVENT is supported.

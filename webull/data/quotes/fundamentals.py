@@ -15,6 +15,7 @@
 # coding=utf-8
 
 from webull.data.common.category import Category
+from webull.data.common import param_check
 from webull.data.request.get_capital_flow_request import GetCapitalFlowRequest
 from webull.data.request.get_industry_comparison_request import GetIndustryComparisonRequest
 from webull.data.request.get_sec_filings_request import GetSecFilingsRequest
@@ -361,9 +362,9 @@ class Fundamentals:
 
     def get_institution_search(self, keyword, pagination_key=None):
         """
-        Search US institutional investors by name or SEC CIK number. US only.
+        Searches institutional investors by institution name or notable person name, with cursor pagination support.
 
-        :param keyword: Search keyword (institution name or CIK), required.
+        :param keyword: Search keyword. Supports institution name or notable person name, required.
         :param pagination_key: Pagination key from the previous page response; not returned on the last page.
         """
         request = GetInstitutionSearchRequest()
@@ -379,6 +380,7 @@ class Fundamentals:
         :param cik: Institution CIK number, required.
         :param pagination_key: Pagination key from the previous page response; not returned on the last page.
         """
+        param_check.check_cik(cik)
         request = GetInstitutionHoldingsRequest()
         request.set_cik(cik)
         request.set_pagination_key(pagination_key)
@@ -394,6 +396,7 @@ class Fundamentals:
         :param count: Page size, optional, default 10, max 50.
         :param pagination_key: Pagination key from the previous page response; not returned on the last page.
         """
+        param_check.check_cik(cik)
         request = GetInstitutionHoldingChangesRequest()
         request.set_cik(cik)
         request.set_position(position)
@@ -444,6 +447,7 @@ class Fundamentals:
         :param end_date: End date in yyyy-MM-dd format, None defaults to start date + 7 days.
         :param pagination_key: Pagination key from the previous page response; not returned on the last page.
         """
+        param_check.check_date_range(start_date, end_date, param_check.ECONOMIC_CALENDAR_MAX_DAYS)
         request = GetEconomicCalendarRequest()
         request.set_region(region)
         request.set_start_date(start_date)
